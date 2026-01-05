@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Sistemas Operativos (Canvas LMS)</title>
+    <!-- Importación de Tailwind para diseño responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Estilo para resaltar la tarjeta seleccionada */
+        .card-active {
+            ring: 4px solid #60a5fa;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            transform: translateY(-8px);
+            background-color: #1e293b !important;
+        }
+
+        /* Animación suave para las tarjetas */
+        .card-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Ajuste para contenedores de Canvas LMS */
+        .canvas-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div class="canvas-container">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                Sistemas Operativos
+            </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                Explora las funciones esenciales del software que gestiona tu computadora.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <button id="btn-intro" class="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold transition-all shadow-lg active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <span>Escuchar Introducción</span>
+                </button>
+                <button id="btn-stop" class="flex items-center gap-2 px-6 py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold transition-all">
+                    <span>Detener Voz</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main id="sections-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <!-- Las secciones se generan dinámicamente -->
+        </main>
+
+        <!-- Tipos de Sistemas -->
+        <section class="p-8 rounded-3xl bg-slate-800/40 border border-slate-700">
+            <h2 class="text-xl font-bold mb-8 text-center uppercase tracking-widest text-blue-300">Clasificación Común</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-blue-900/50 rounded-full flex items-center justify-center mb-3 text-blue-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <span class="font-bold text-slate-200">Escritorio</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-emerald-900/50 rounded-full flex items-center justify-center mb-3 text-emerald-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <span class="font-bold text-slate-200">Móvil</span>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-purple-900/50 rounded-full flex items-center justify-center mb-3 text-purple-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg>
+                    </div>
+                    <span class="font-bold text-slate-200">Servidor</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-500 text-sm">
+            <p>Contenido Educativo Interactivo para Canvas</p>
+            <p class="mt-1">© 2024</p>
+        </footer>
+    </div>
+
+    <script>
+        const sections = [
+            {
+                id: 1,
+                title: "¿Qué es un SO?",
+                icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12m16 0a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2m16 0h-2M4 16h2"></path></svg>`,
+                content: "Es el programa maestro que controla el hardware y permite que las aplicaciones funcionen.",
+                color: "bg-blue-600",
+                audioText: "Un sistema operativo es el software principal que gestiona los recursos de hardware y provee servicios a los programas de aplicación. Actúa como el intermediario fundamental entre el usuario y los componentes físicos de la computadora."
+            },
+            {
+                id: 2,
+                title: "Gestión de Recursos",
+                icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>`,
+                content: "Decide cuánta memoria y CPU recibe cada proceso para evitar conflictos.",
+                color: "bg-purple-600",
+                audioText: "La gestión de recursos se encarga de administrar la ejecución de programas, asignando tiempo del procesador y recursos de memoria para permitir que el sistema sea eficiente y multitarea."
+            },
+            {
+                id: 3,
+                title: "Sistema de Archivos",
+                icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`,
+                content: "Organiza la información en carpetas y archivos para que puedas recuperarlos fácilmente.",
+                color: "bg-emerald-600",
+                audioText: "El sistema operativo controla el sistema de archivos, permitiendo guardar, organizar y recuperar datos de manera segura en unidades de disco duro o de estado sólido."
+            },
+            {
+                id: 4,
+                title: "Interfaz de Usuario",
+                icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8l4 4-4 4M8 12h7"></path></svg>`,
+                content: "Provee el entorno visual (ventanas e iconos) o de comandos para interactuar con la máquina.",
+                color: "bg-red-600",
+                audioText: "La interfaz de usuario es el medio visual o textual que permite que las personas operen el hardware de forma intuitiva sin necesidad de conocer código complejo."
+            }
+        ];
+
+        const container = document.getElementById('sections-container');
+        const introBtn = document.getElementById('btn-intro');
+        const stopBtn = document.getElementById('btn-stop');
+
+        // Función de voz con soporte para interrupción
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'es-ES';
+            utterance.rate = 1.1;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Crear tarjetas dinámicamente
+        sections.forEach(section => {
+            const card = document.createElement('div');
+            card.className = "card-transition cursor-pointer group p-6 rounded-2xl bg-slate-800 border border-slate-700 flex flex-col items-start shadow-md hover:border-blue-500";
+            card.innerHTML = `
+                <div class="${section.color} p-3 rounded-lg mb-4 text-white shadow-lg">
+                    ${section.icon}
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">${section.title}</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">${section.content}</p>
+                <div class="mt-auto flex items-center text-xs font-bold text-blue-500 uppercase">
+                    <span class="mr-2">Reproducir audio</span>
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => {
+                document.querySelectorAll('#sections-container > div').forEach(d => d.classList.remove('card-active'));
+                card.classList.add('card-active');
+                speak(section.audioText);
+            });
+
+            container.appendChild(card);
+        });
+
+        // Eventos de botones
+        introBtn.addEventListener('click', () => {
+            speak("Bienvenido a esta guía sobre Sistemas Operativos. El sistema operativo es el software más importante de tu equipo. Haz clic en las tarjetas para conocer sus funciones principales.");
+        });
+
+        stopBtn.addEventListener('click', () => {
+            window.speechSynthesis.cancel();
+            document.querySelectorAll('#sections-container > div').forEach(d => d.classList.remove('card-active'));
+        });
+    </script>
+</body>
+</html>
